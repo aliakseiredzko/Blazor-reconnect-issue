@@ -99,14 +99,6 @@
         background-color: #3b6ea2;
     }
 
-    #components-reconnect-modal button.components-reconnect-secondary {
-        background-color: #6c757d;
-    }
-
-        #components-reconnect-modal button.components-reconnect-secondary:hover {
-            background-color: #545b62;
-        }
-
 .components-rejoining-animation {
     position: relative;
     width: 80px;

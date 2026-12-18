@@ -4,7 +4,7 @@ export function beforeStart(options) {
     options.circuitHandlers.push({
         onCircuitOpened() {
             if (openedOnce) {
-                window.__blazorSessionExpired = true;
+                window.__blazorCircuitResumed = true;
             }
             openedOnce = true;
         }

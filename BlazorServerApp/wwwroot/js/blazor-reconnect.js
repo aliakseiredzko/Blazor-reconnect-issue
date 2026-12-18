@@ -4,12 +4,10 @@
 
     const retryButton = document.getElementById("components-reconnect-button");
     const reloadButton = document.getElementById("components-reload-button");
-    const closeButton = document.getElementById("components-close-button");
 
     reconnectModal.addEventListener("components-reconnect-state-changed", handleReconnectStateChanged);
     retryButton.addEventListener("click", retry);
     reloadButton.addEventListener("click", () => location.reload());
-    closeButton.addEventListener("click", () => reconnectModal.close());
 
     function showExpired() {
         reconnectModal.className = "components-reconnect-rejected";
@@ -19,7 +17,7 @@
     }
 
     function handleReconnectStateChanged(event) {
-        if (window.__blazorSessionExpired) {
+        if (window.__blazorCircuitResumed) {
             showExpired();
             return;
         }

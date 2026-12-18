@@ -13,9 +13,9 @@ When the tab wakes up (e.g. after browser tab freezing / sleeping tabs):
 ## Solution Overview
 
 Blazor startup (`blazor.server.js`) and `Program.cs` remain untouched:
-- `wwwroot/BlazorServerApp.lib.module.js` — Blazor JS initializer that registers an `onCircuitOpened` circuit handler. Normal reconnection (`ConnectCircuit`) does not trigger `onCircuitOpened`; a second invocation only happens on `ResumeCircuit` and sets `window.__blazorSessionExpired = true`.
+- `wwwroot/BlazorServerApp.lib.module.js` — Blazor JS initializer that registers an `onCircuitOpened` circuit handler. Normal reconnection (`ConnectCircuit`) does not trigger `onCircuitOpened`; a second invocation only happens on `ResumeCircuit` and sets `window.__blazorCircuitResumed = true`.
 - `Shared/ReconnectModal.razor` + `Shared/ReconnectModal.razor.css` — custom `<dialog id="components-reconnect-modal">` adapted from the Blazor Web App template with a `components-reconnect-rejected` state.
-- `wwwroot/js/blazor-reconnect.js` — listens to `components-reconnect-state-changed`; when the circuit is `rejected` or `__blazorSessionExpired` is set, it keeps the dialog open with `"You were inactive for too long, please refresh the page"` and **Reload** / **Close** buttons.
+- `wwwroot/js/blazor-reconnect.js` — listens to `components-reconnect-state-changed`; when the circuit is `rejected` or `__blazorCircuitResumed` is set, it keeps the dialog open with `"You were inactive for too long, please refresh the page"` and a **Reload** button.
 
 ## Porting to Another Project
 
