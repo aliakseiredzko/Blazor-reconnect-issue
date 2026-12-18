@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Components.Web
 @namespace BlazorServerApp.Pages
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
@@ -27,6 +27,9 @@
         <a class="dismiss">🗙</a>
     </div>
 
+    <component type="typeof(BlazorServerApp.Shared.ReconnectModal)" render-mode="Static" />
+
+    <script src="js/blazor-reconnect.js"></script>
     <script src="_framework/blazor.server.js"></script>
 </body>
 </html>
